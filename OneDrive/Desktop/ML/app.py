@@ -74,7 +74,7 @@ def predict_emotion(audio_file_path):
     try:
         features = extract_features(audio_file_path)
         if features is None:
-            return None, None
+            raise ValueError(f"Feature extraction returned None. Librosa failed to load the audio file or the file is empty/corrupt.")
         
         features_scaled = scaler.transform([features])
         probabilities = model.predict_proba(features_scaled)[0]
@@ -173,8 +173,6 @@ if page == "📁 Upload Audio":
                     with col2:
                         fig = plot_confidence_bars(probs)
                         st.pyplot(fig)
-                else:
-                    st.error("Could not process the audio file.")
         
         finally:
             # Clean up
