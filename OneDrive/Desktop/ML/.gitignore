@@ -1,0 +1,17 @@
+# Virtual Environments
+venv/
+env/
+.env
+
+# Datasets (Too large for GitHub)
+datasets/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Note: We are intentionally NOT ignoring the 'models/' folder 
+# because Streamlit Cloud needs those joblib files to make predictions!
