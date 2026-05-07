@@ -46,8 +46,9 @@ st.markdown(
 # Load model and scaler
 @st.cache_resource
 def load_emotion_model():
-    model_path = Path("models/emotion_model.joblib")
-    scaler_path = Path("models/scaler.joblib")
+    current_dir = Path(__file__).parent
+    model_path = current_dir / "models" / "emotion_model.joblib"
+    scaler_path = current_dir / "models" / "scaler.joblib"
     
     if not model_path.exists() or not scaler_path.exists():
         st.error("❌ Model files not found. Please train the model first.")
